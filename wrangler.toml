@@ -1,0 +1,28 @@
+name = "playgate"
+main = "src/index.ts"
+compatibility_date = "2025-04-01"
+compatibility_flags = ["nodejs_compat"]
+
+# KV namespace for rate-limit counters and "seen" markers.
+# Create with:  pnpm wrangler kv namespace create PLAYGATE_KV
+[[kv_namespaces]]
+binding = "PLAYGATE_KV"
+id = "REPLACE_WITH_KV_ID"
+
+# Required secrets (set via `wrangler secret put` or dashboard):
+#   GOOGLE_SA_KEY_JSON       Service Account JSON (single-line)
+#   GOOGLE_DELEGATED_USER    Workspace admin email to impersonate
+#   APPS_JSON                Per-app config; see README
+#
+# Optional secrets:
+#   TURNSTILE_SITE_KEY       Public key (also exposed to widget)
+#   TURNSTILE_SECRET         Private verify key
+
+[observability]
+enabled = true
+
+# Embed widget.template.js as a string at build time.
+[[rules]]
+type = "Text"
+globs = ["**/*.template.js"]
+fallthrough = false
